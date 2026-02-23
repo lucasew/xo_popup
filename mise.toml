@@ -12,7 +12,7 @@ _.path = ["./scripts"]
 lint = "workspaced codebase lint"
 fmt = "workspaced codebase format"
 test = "echo 'No tests found'"
-codegen = "echo 'No codegen'"
+codegen = "workspaced codebase format"
 install = """
 if [ -f pnpm-lock.yaml ]; then
   pnpm install
