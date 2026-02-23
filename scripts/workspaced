@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "codebase" ]; then
+    if [ "$2" = "lint" ]; then
+        shift 2
+        echo "Running biome check (lint)..."
+        exec biome check . "$@"
+    elif [ "$2" = "format" ]; then
+        shift 2
+        echo "Running biome format (fix)..."
+        exec biome check --write . "$@"
+    else
+        echo "Error: Unknown subcommand '$2' for codebase"
+        exit 1
+    fi
+else
+    echo "Error: Unknown command '$1'"
+    exit 1
+fi

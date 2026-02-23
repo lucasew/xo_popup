@@ -1,0 +1,31 @@
+[tools]
+node = "22.14.0"
+"npm:@biomejs/biome" = "2.4.4"
+
+[settings]
+experimental = true
+
+[env]
+_.path = ["./scripts"]
+
+[tasks]
+lint = "workspaced codebase lint"
+fmt = "workspaced codebase format"
+test = "echo 'No tests found'"
+codegen = "workspaced codebase format"
+install = """
+if [ -f pnpm-lock.yaml ]; then
+  pnpm install
+elif [ -f yarn.lock ]; then
+  yarn install
+elif [ -f package-lock.json ]; then
+  npm ci
+elif [ -f bun.lockb ]; then
+  bun install
+elif [ -f package.json ]; then
+  npm install
+else
+  echo 'No project dependencies to install'
+fi
+"""
+ci = { depends = ["lint", "test"] }
