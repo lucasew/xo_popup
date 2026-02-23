@@ -3,7 +3,7 @@ name: Autorelease
 on:
   push:
     branches:
-      - main
+      - master
   pull_request:
   workflow_dispatch:
 
@@ -28,7 +28,7 @@ jobs:
             git commit -m "chore: update generated code"
             BRANCH_NAME="codegen-update-$(date +%s)"
             git push origin "HEAD:refs/heads/$BRANCH_NAME"
-            gh pr create --title "chore: update generated code" --body "Automated PR." --base main --head "$BRANCH_NAME"
+            gh pr create --title "chore: update generated code" --body "Automated PR." --base master --head "$BRANCH_NAME"
           fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
